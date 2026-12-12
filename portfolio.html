@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Welcome to Pratibha’s portfolio</title>
+<meta name="claude:search" content="Multi-page personal portfolio of a QA and full-stack software engineer in Bengaluru. It opens with a welcome screen and an animated test-run summary, then has separate pages for experience, projects, skills and contact. Light and dark themes. Also known as a developer portfolio or QA engineer portfolio.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap">
+<style>
+:root{
+  --bg:#f5f8f6; --fg:#10201b; --muted:#53635d; --line:#d6e0db; --panel:#ffffff; --soft:#e6f1ec;
+  --pass:#0f766e; --wip:#b45309; --link:#0f5f58; --bar:#f5f8f6;
+  box-sizing:border-box; color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0d1412; --fg:#e8f1ed; --muted:#9db0a8; --line:#25332e; --panel:#141d1a; --soft:#17251f; --pass:#3dd6b5; --wip:#f0b35a; --link:#6fe3c8; --bar:#0d1412; color-scheme:dark;}
+}
+:root[data-theme="dark"]{--bg:#0d1412; --fg:#e8f1ed; --muted:#9db0a8; --line:#25332e; --panel:#141d1a; --soft:#17251f; --pass:#3dd6b5; --wip:#f0b35a; --link:#6fe3c8; --bar:#0d1412; color-scheme:dark;}
+html{height:auto;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bar);z-index:10}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--pass);outline-offset:3px;border-radius:4px}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+h1,h2,h3,h4{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.12;margin:0}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bar);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:58px}
+.mono{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--pass);color:var(--bg);font:800 14px "Bricolage Grotesque",system-ui,sans-serif;text-decoration:none}
+.top nav{display:flex;gap:6px;margin-left:auto;overflow-x:auto;font-size:15px}
+.top nav a{color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:20px;white-space:nowrap}
+.top nav a:hover{color:var(--fg)}
+.top nav a[aria-current="page"]{background:var(--soft);color:var(--fg);font-weight:600}
+.view{padding:50px 0 30px;animation:in .5s ease both}
+.view[hidden]{display:none}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--soft);border:1px solid var(--line);border-radius:30px;padding:4px 14px 4px 10px;font-size:14px;margin:0 0 22px}
+.badge i{width:9px;height:9px;border-radius:50%;background:var(--pass);display:block}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:44px;align-items:center;padding-bottom:50px}
+h1{font-size:clamp(40px,7vw,70px);font-weight:800;letter-spacing:-.03em}
+h1 small{display:block;font:500 clamp(18px,2.4vw,22px)/1.4 system-ui,sans-serif;letter-spacing:0;color:var(--muted);margin-bottom:12px}
+.sub{font-size:19px;color:var(--muted);margin:20px 0 26px;max-width:38ch}
+.links{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 20px;border:1.5px solid var(--fg);color:var(--fg);text-decoration:none;font-weight:600;border-radius:8px;transition:background .15s,border-color .15s}
+.btn.fill{background:var(--fg);color:var(--bg)}
+.btn:hover{border-color:var(--pass)}
+.report{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 22px 18px;box-shadow:0 18px 44px -26px rgba(16,32,27,.5)}
+.report header{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 10px;border-bottom:2px solid var(--fg)}
+.report h2{font-size:18px}
+.report header span{font-size:13px;color:var(--muted)}
+.report ul{list-style:none;margin:0;padding:0}
+.report li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;opacity:0;animation:in .45s ease forwards;animation-delay:calc(var(--i)*.45s + .4s)}
+.report small{display:block;color:var(--muted)}
+.ok{color:var(--pass);font-weight:700}
+.run{color:var(--wip);font-weight:700}
+.total{margin:14px 0 0;font-size:14px;color:var(--muted);opacity:0;animation:in .45s ease forwards;animation-delay:3s}
+.total b{color:var(--pass)}
+.block{border-top:1px solid var(--line);padding:44px 0}
+h2.pg{font-size:clamp(32px,5vw,46px);font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+.lead{color:var(--muted);margin:0 0 30px;max-width:60ch;font-size:18px}
+h2.s{font-size:28px;margin-bottom:14px}
+.about{max-width:68ch;margin:0}
+.facts{display:flex;gap:38px;flex-wrap:wrap;margin-top:28px}
+.facts b{display:block;font:800 34px "Bricolage Grotesque",system-ui,sans-serif;color:var(--pass)}
+.facts span{font-size:14px;color:var(--muted)}
+.go{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.go a{display:block;padding:20px;border:1px solid var(--line);border-radius:10px;background:var(--panel);text-decoration:none;color:var(--fg);transition:border-color .15s}
+.go a:hover{border-color:var(--pass)}
+.go b{display:block;font:700 19px "Bricolage Grotesque",system-ui,sans-serif;margin-bottom:4px}
+.go span{color:var(--muted);font-size:14.5px}
+.tl{border-left:2px solid var(--line);margin:8px 0 0 6px;padding-left:28px}
+.job{position:relative;margin-bottom:40px}
+.job:last-child{margin-bottom:0}
+.job::before{content:"";position:absolute;left:-36px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--pass);box-shadow:0 0 0 4px var(--bg)}
+.job h3{font-size:24px}
+.job .co{color:var(--pass);font-weight:600;margin:4px 0 0}
+.when{color:var(--muted);font-size:14px;margin:0 0 14px}
+ul.b{margin:0 0 14px;padding-left:20px}
+ul.b li{margin-bottom:7px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0;list-style:none}
+.chips li{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:2px 10px;font-size:13.5px}
+.proj{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--pass);border-radius:12px;padding:28px;margin-bottom:22px}
+.proj.wip{border-top-color:var(--wip);border-style:dashed;border-top-style:solid}
+.proj header{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.proj h3{font-size:26px}
+.tag{font-size:13px;font-weight:600;color:var(--wip);border:1px solid var(--wip);border-radius:20px;padding:1px 11px}
+.tag.live{color:var(--pass);border-color:var(--pass)}
+.proj p{margin:0 0 14px;color:var(--muted);max-width:68ch}
+.proj h4{font-size:15px;margin:18px 0 8px}
+.proj .links{margin-top:20px}
+.sk{display:grid;grid-template-columns:150px 1fr;gap:18px 26px;align-items:start}
+.sk h3{font-size:17px;padding-top:3px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:10px}
+.how div{padding:18px;border-left:3px solid var(--pass);background:var(--soft);border-radius:0 8px 8px 0}
+.how b{display:block;margin-bottom:4px}
+.how span{color:var(--muted);font-size:15px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:34px}
+.tile{display:block;padding:24px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);text-decoration:none;color:var(--fg);transition:border-color .15s,transform .15s}
+.tile:hover{border-color:var(--pass);transform:translateY(-2px)}
+.tile b{display:block;font:700 20px "Bricolage Grotesque",system-ui,sans-serif;margin-bottom:4px}
+.tile span{color:var(--link);font-size:14.5px;word-break:break-all}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.cols h3{font-size:19px;margin-bottom:8px}
+.cols p,.cols li{margin:0 0 6px}
+.cols ul{padding-left:18px;margin:0}
+footer{border-top:1px solid var(--line);padding:26px 0 48px;margin-top:20px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{margin-right:16px}
+@media (prefers-reduced-motion:reduce){.view,.report li,.total{animation:none;opacity:1}.tile:hover{transform:none}}
+@media (max-width:780px){
+  .hero{grid-template-columns:1fr;gap:30px;padding-bottom:36px}
+  .go,.tiles,.how,.cols{grid-template-columns:1fr}
+  .sk{grid-template-columns:1fr;gap:6px}
+  .proj{padding:22px}
+  .top .wrap{gap:10px}
+  .top nav a{padding:6px 9px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a class="mono" href="#home" aria-label="Home">PJ</a>
+  <nav aria-label="Pages">
+    <a href="#home" data-nav="home">Home</a><a href="#experience" data-nav="experience">Experience</a><a href="#projects" data-nav="projects">Projects</a><a href="#skills" data-nav="skills">Skills</a><a href="#resume" data-nav="resume">Resume</a><a href="#contact" data-nav="contact">Contact</a>
+  </nav>
+</div></div>
+
+<main class="wrap">
+
+<!-- HOME / WELCOME -->
+<div class="view" id="v-home">
+  <div class="hero">
+    <div>
+      <p class="badge"><i></i>Open to QA, SDET and full-stack roles</p>
+      <h1><small>Hi, I’m Pratibha Priya Jha, a QA and full-stack developer from Bengaluru.</small>Welcome to Pratibha’s portfolio</h1>
+      <p class="sub">I test software and build it, with APIs, SQL and AI-assisted testing.</p>
+      <div class="links">
+        <a class="btn fill" href="#projects">See my projects</a>
+        <a class="btn" href="#resume">View resume</a>
+        <a class="btn" href="#contact">Contact me</a>
+      </div>
+    </div>
+    <aside class="report" aria-label="Test run summary">
+      <header><h2>Test run summary</h2><span>5 checks</span></header>
+      <ul>
+        <li style="--i:0"><span class="ok">✓</span><span>Test cases written<small>100+ across 3 projects</small></span></li>
+        <li style="--i:1"><span class="ok">✓</span><span>API testing<small>Postman, five modules of an enterprise app</small></span></li>
+        <li style="--i:2"><span class="ok">✓</span><span>REST APIs built<small>15+ with role-based access control</small></span></li>
+        <li style="--i:3"><span class="ok">✓</span><span>SQL<small>MySQL, PostgreSQL, query optimization</small></span></li>
+        <li style="--i:4"><span class="run">…</span><span>Test automation<small>Selenium and Rest Assured, in progress</small></span></li>
+      </ul>
+      <p class="total"><b>4 passed</b>, 1 in progress</p>
+    </aside>
+  </div>
+  <section class="block">
+    <h2 class="s">About me</h2>
+    <p class="about">I have about a year of experience testing and building web applications end to end. I write the test cases that catch defects before release, and I build the RESTful APIs and front ends behind them with Java (Spring Boot), Python (FastAPI), React and Next.js. Because I build as well as test, I can trace a bug to its cause quickly. I use Claude, ChatGPT and GitHub Copilot to draft edge cases and speed up documentation, and I always review the output before using it.</p>
+    <div class="facts">
+      <div><b>1 year</b><span>testing and building</span></div>
+      <div><b>100+</b><span>test cases written</span></div>
+      <div><b>15+</b><span>REST APIs built</span></div>
+      <div><b>5</b><span>app modules tested</span></div>
+    </div>
+  </section>
+  <section class="block">
+    <h2 class="s">Explore</h2>
+    <div class="go">
+      <a href="#experience"><b>Experience</b><span>Where I’ve worked and what I delivered</span></a>
+      <a href="#projects"><b>Projects</b><span>What I’ve built and what I’m building</span></a>
+      <a href="#skills"><b>Skills</b><span>Testing, backend, frontend and AI</span></a>
+    </div>
+  </section>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="view" id="v-experience" hidden>
+  <h2 class="pg">Experience</h2>
+  <p class="lead">Testing and building at the same time, in Agile teams.</p>
+  <div class="tl">
+    <div class="job">
+      <h3>QA + Full-Stack Developer</h3>
+      <p class="co">Appxcess Technologies, Bengaluru</p>
+      <p class="when">May 2026 to present</p>
+      <ul class="b">
+        <li>Develop and test five modules of an enterprise application: authentication, departments, roles, teams and tasks.</li>
+        <li>Wrote 100+ test cases across 3 projects, ran test plans, logged defects and re-tested fixes before every release.</li>
+        <li>Tested REST APIs in Postman, including role-based access.</li>
+        <li>Worked in an Agile/Scrum team with frontend, backend and QA engineers through sprint planning and daily stand-ups.</li>
+      </ul>
+      <ul class="chips"><li>100+ test cases</li><li>5 modules</li><li>Postman</li><li>Agile/Scrum</li></ul>
+    </div>
+    <div class="job">
+      <h3>Full-Stack Developer Intern</h3>
+      <p class="co">Aivariant</p>
+      <p class="when">Sep 2025 to Mar 2026</p>
+      <ul class="b">
+        <li>Built and integrated 15+ REST APIs connecting frontend and backend services.</li>
+        <li>Implemented role-based access control so each role reached only the resources it should.</li>
+        <li>Debugged integration issues by tracing data end to end, reducing repeat errors.</li>
+        <li>Delivered small and mid-sized features while following the team’s coding and testing standards.</li>
+      </ul>
+      <ul class="chips"><li>15+ REST APIs</li><li>RBAC</li><li>Debugging</li></ul>
+    </div>
+  </div>
+  <section class="block" style="margin-top:44px">
+    <h2 class="s">Education and training</h2>
+    <div class="cols">
+      <div><h3>Education</h3><p>B.Tech in Computer Science, Shri Shankaracharya Technical Campus, 2023</p></div>
+      <div><h3>Training</h3><ul><li>AWS Developer Associate, exam preparation course (Udemy, 2026)</li><li>Frontend and Java Full-Stack Development, ExcelR</li><li>Java Programming, Great Learning</li></ul></div>
+    </div>
+  </section>
+</div>
+
+<!-- PROJECTS -->
+<div class="view" id="v-projects" hidden>
+  <h2 class="pg">Projects</h2>
+  <p class="lead">Two shipped projects, plus the AI features I’m building on top of them.</p>
+  <article class="proj">
+    <header><h3>Project Management Tool</h3><span class="tag live">Deployed on Vercel</span></header>
+    <p>A project tracker where teams plan work and follow progress, with each person seeing only what their role allows.</p>
+    <h4>What I built</h4>
+    <ul class="b"><li>Role-based login for different kinds of users.</li><li>Task tracking and team management.</li><li>A FastAPI backend with a PostgreSQL database and a Next.js frontend, tested with Postman.</li></ul>
+    <ul class="chips"><li>Next.js</li><li>FastAPI</li><li>PostgreSQL</li><li>Postman</li><li>Git/GitHub</li></ul>
+    <div class="links"><a class="btn" href="https://github.com/Pratibhajha2968?tab=repositories" target="_blank" rel="noopener">View code on GitHub</a></div>
+  </article>
+  <article class="proj">
+    <header><h3>Job Portal</h3><span class="tag live">Deployed on Vercel</span></header>
+    <p>A hiring platform that connects job seekers and employers, backed by a Spring Boot REST API.</p>
+    <h4>What I built</h4>
+    <ul class="b"><li>A Spring Boot REST backend with a React frontend and a MySQL database.</li><li>Optimized slow SQL queries.</li><li>Tested every API in Postman before deployment.</li></ul>
+    <ul class="chips"><li>React</li><li>Spring Boot</li><li>MySQL</li><li>Postman</li><li>Git/GitHub</li></ul>
+    <div class="links"><a class="btn" href="https://github.com/Pratibhajha2968?tab=repositories" target="_blank" rel="noopener">View code on GitHub</a></div>
+  </article>
+  <article class="proj wip">
+    <header><h3>AI Test Case Generator</h3><span class="tag">In progress</span></header>
+    <p>Turns a user story into structured test cases covering positive, negative and boundary scenarios. A tester reviews and edits the output before exporting it to Excel, so a person always checks what the AI wrote.</p>
+    <ul class="chips"><li>FastAPI</li><li>LLM API</li><li>React</li><li>PostgreSQL</li></ul>
+  </article>
+  <article class="proj wip">
+    <header><h3>AI Task Summarizer</h3><span class="tag">In progress</span></header>
+    <p>Adds a one-click status update to the project tool, written by an LLM from the project’s tasks. Task text is treated as data, not as instructions.</p>
+    <ul class="chips"><li>FastAPI</li><li>LLM API</li><li>Next.js</li></ul>
+  </article>
+</div>
+
+<!-- SKILLS -->
+<div class="view" id="v-skills" hidden>
+  <h2 class="pg">Skills</h2>
+  <p class="lead">What I use day to day, and what I’m learning next.</p>
+  <div class="sk">
+    <h3>Testing</h3><ul class="chips"><li>Manual testing</li><li>API testing (Postman)</li><li>Functional</li><li>Regression</li><li>Test case design</li><li>Defect tracking</li><li>SDLC/STLC</li></ul>
+    <h3>Backend</h3><ul class="chips"><li>Java</li><li>Spring Boot</li><li>Python</li><li>FastAPI</li><li>Node.js</li><li>Express</li><li>REST APIs</li><li>JWT</li><li>RBAC</li></ul>
+    <h3>Frontend</h3><ul class="chips"><li>React</li><li>Next.js</li><li>TypeScript</li><li>JavaScript</li><li>Tailwind CSS</li></ul>
+    <h3>Databases</h3><ul class="chips"><li>MySQL</li><li>PostgreSQL</li><li>MongoDB</li><li>Query optimization</li></ul>
+    <h3>AI</h3><ul class="chips"><li>Prompt engineering</li><li>LLM API integration</li><li>AI-assisted test case generation</li></ul>
+    <h3>Tools</h3><ul class="chips"><li>Git</li><li>GitHub</li><li>CI/CD</li><li>Vercel</li><li>Agile/Scrum</li></ul>
+    <h3>Learning now</h3><ul class="chips"><li>Selenium WebDriver</li><li>Rest Assured</li><li>TestNG</li></ul>
+  </div>
+  <section class="block" style="margin-top:44px">
+    <h2 class="s">How I work</h2>
+    <div class="how">
+      <div><b>Trace to the root</b><span>I build APIs too, so I follow a bug through the data instead of stopping at the symptom.</span></div>
+      <div><b>Test before release</b><span>Every fix is re-tested before it ships, with the defect logged and tracked to closure.</span></div>
+      <div><b>Review AI output</b><span>I use AI to draft edge cases faster, then check every case before it is used.</span></div>
+    </div>
+  </section>
+</div>
+
+<!-- RESUME -->
+<div class="view" id="v-resume" hidden>
+  <h2 class="pg">Resume</h2>
+  <p class="lead">Three versions of my resume. Each one opens in Google Drive, where you can view or download it.</p>
+  <div class="tiles">
+    <a class="tile" href="https://drive.google.com/file/d/1CnMHCBoAiQ6Wvrp2VFWr2mXOIvF66lWV/view?usp=drive_link" target="_blank" rel="noopener"><b>Resume 1</b><span>View on Google Drive</span></a>
+    <a class="tile" href="https://drive.google.com/file/d/1p6HpZPrnlvtVXHSjvYyX5N1un55DVSey/view?usp=drive_link" target="_blank" rel="noopener"><b>Resume 2</b><span>View on Google Drive</span></a>
+    <a class="tile" href="https://drive.google.com/file/d/1EydCt27QLpMsGBnpfoNY8FUulSyGjAH4/view?usp=drive_link" target="_blank" rel="noopener"><b>Resume 3</b><span>View on Google Drive</span></a>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="view" id="v-contact" hidden>
+  <h2 class="pg">Let’s talk</h2>
+  <p class="lead">I’m open to QA, SDET and full-stack roles in Bengaluru. Email is the quickest way to reach me.</p>
+  <div class="tiles">
+    <a class="tile" href="mailto:pratibhapriyajha@gmail.com"><b>Email</b><span>pratibhapriyajha@gmail.com</span></a>
+    <a class="tile" href="https://www.linkedin.com/in/pratibhajha2589/" target="_blank" rel="noopener"><b>LinkedIn</b><span>linkedin.com/in/pratibhajha2589</span></a>
+    <a class="tile" href="https://github.com/Pratibhajha2968" target="_blank" rel="noopener"><b>GitHub</b><span>github.com/Pratibhajha2968</span></a>
+  </div>
+  <p class="about">Thanks for taking the time to look through my work.</p>
+</div>
+
+<footer>
+  <span>Pratibha Priya Jha, Bengaluru</span>
+  <span><a href="#resume">Resume</a><a href="mailto:pratibhapriyajha@gmail.com">Email</a><a href="https://www.linkedin.com/in/pratibhajha2589/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Pratibhajha2968" target="_blank" rel="noopener">GitHub</a></span>
+</footer>
+</main>
+
+<script>
+(function(){
+  var pages={home:'Welcome to Pratibha’s portfolio',experience:'Experience',projects:'Projects',skills:'Skills',resume:'Resume',contact:'Contact'};
+  function show(){
+    var h=(location.hash||'').replace('#','');
+    if(!pages[h]) h='home';
+    document.querySelectorAll('.view').forEach(function(v){v.hidden=(v.id!=='v-'+h);});
+    document.querySelectorAll('[data-nav]').forEach(function(a){
+      if(a.dataset.nav===h){a.setAttribute('aria-current','page');}else{a.removeAttribute('aria-current');}
+    });
+    document.title=h==='home'?pages.home:pages[h]+' | Pratibha Priya Jha';
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show);
+  show();
+})();
+</script>
+</body>
+</html>
